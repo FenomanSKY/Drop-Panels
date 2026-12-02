@@ -16,10 +16,10 @@ This project is distributed as **two separate Windows applications & repositorie
 
 | Edition | Repository | Windows Installer | Binary & App ID | Default Idle & Expanded Look |
 |---|---|---|---|---|
-| **Drop Panels** *(Half-Bowl)* | [FenomanSKY/Drop-Panels](https://github.com/FenomanSKY/Drop-Panels) | `Drop-Panels-0.1.0-x64-setup.exe` | `drop-panels.exe` (`com.glassisland.app`) | Minimal beat-reactive top bloom line -> Liquid Glass half-bowl |
-| **MacBook Notch** *(OLED Notch)* | [FenomanSKY/MacBook-Notch](https://github.com/FenomanSKY/MacBook-Notch) | `MacBook-Notch-0.1.0-x64-setup.exe` | `macbook-notch.exe` (`com.glassisland.macbook-notch`) | Concave OLED camera notch + Live Wings -> OLED / Glass notch cockpit |
+| **Drop Panels** *(Half-Bowl)* | [FenomanSKY/Drop-Panels](https://github.com/FenomanSKY/Drop-Panels) | `Drop-Panels-0.1.1-x64-setup.exe` | `drop-panels.exe` (`com.glassisland.app`) | Minimal beat-reactive top bloom line -> Liquid Glass half-bowl |
+| **MacBook Notch** *(OLED Notch)* | [FenomanSKY/MacBook-Notch](https://github.com/FenomanSKY/MacBook-Notch) | `MacBook-Notch-0.1.1-x64-setup.exe` | `macbook-notch.exe` (`com.glassisland.macbook-notch`) | Concave OLED notch with custom center indicator + Live Wings -> OLED / Glass notch cockpit |
 
-- **Download Drop Panels:** Grab `Drop-Panels-0.1.0-x64-setup.exe` from [GitHub Releases](https://github.com/FenomanSKY/Drop-Panels/releases/latest).
+- **Download Drop Panels:** Grab `Drop-Panels-0.1.1-x64-setup.exe` from [GitHub Releases](https://github.com/FenomanSKY/Drop-Panels/releases/latest).
 - **Looking for MacBook Notch instead?** Visit [MacBook-Notch](https://github.com/FenomanSKY/MacBook-Notch).
 
 ---
@@ -68,7 +68,8 @@ ipc_contract: "CONTRACT.md (docs) + src/contract.ts (TS types) + src-tauri/src/c
 | `CONTRACT.md` | Authoritative IPC command, event, and settings schema shared between frontend and Rust backend. |
 | `src/main.ts` | Primary UI bootstrap, view state machine (`idle` / `hover` / `detail` / `settings`), Live Wings & Bloom status orchestration, event listeners. |
 | `src/contract.ts` | TypeScript interfaces matching `CONTRACT.md` and Rust serde structs. |
-| `src/appearance.ts` | Appearance resolver: layout (`bowl` vs `macbook-notch`), finishes (`liquid-glass`, `apple-notch`, `titanium`), density, bloom signal priority. |
+| `src/appearance.ts` | Appearance resolver: layout (`bowl` vs `macbook-notch`), finishes (`liquid-glass`, `apple-notch`, `titanium`), density, notch center indicator (`notchIdleIndicator`), bloom signal priority. |
+| `src/notch.ts`, `src/notch.css` | MacBook Notch live center indicator renderer (Clock / Clock+Weather / Weather / CPU+RAM / Notifications / Clean) and dynamic Live Wings width sizing. |
 | `src/shape.ts` | Parametric geometry & SVG paths for the half-bowl, parallel progress arc (`bowlArcGeometry`), and Apple notch concave-ear contour. |
 | `src/panel.ts` | 5-Pillar Detail view rendering, `Ctrl+K` quick command palette, File Shelf/Downloads/Notes/Streak views. |
 | `src/settings.ts` | Settings UI (Behavior, Appearance, Menu, Launcher, Media, Streak & Focus Guard, Weather/Reminders, Voice Dictation). |
